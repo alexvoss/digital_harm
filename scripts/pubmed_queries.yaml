@@ -1,0 +1,273 @@
+# Draft query structures. Refine these against known papers and inspect
+# PubMed's query translation before treating them as the final search strategy.
+queries:
+  - id: youth_digital_mental_health
+    description: Broad search for digital media and youth mental health outcomes.
+    combine: AND
+    date_from: 2008
+    concepts:
+      - name: population
+        combine: OR
+        terms:
+          - term: Child
+            field: mesh
+          - term: Adolescent
+            field: mesh
+          - term: child*
+            field: tiab
+          - term: adolescen*
+            field: tiab
+          - term: teen*
+            field: tiab
+          - term: youth
+            field: tiab
+          - term: young people
+            field: tiab
+            phrase: true
+          - term: student*
+            field: tiab
+          - term: pupil*
+            field: tiab
+      - name: technology_or_exposure
+        combine: OR
+        terms:
+          - term: Social Media
+            field: mesh
+          - term: Smartphone
+            field: mesh
+          - term: Cell Phone
+            field: mesh
+          - term: Digital Media
+            field: mesh
+          - term: social media
+            field: tiab
+            phrase: true
+          - term: social network*
+            field: tiab
+            phrase: true
+          - term: smartphone*
+            field: tiab
+          - term: mobile phone*
+            field: tiab
+            phrase: true
+          - term: screen time
+            field: tiab
+            phrase: true
+          - term: digital media
+            field: tiab
+            phrase: true
+          - term: digital technolog*
+            field: tiab
+            phrase: true
+      - name: mental_health_or_wellbeing
+        combine: OR
+        terms:
+          - term: Mental Health
+            field: mesh
+          - term: Depression
+            field: mesh
+          - term: Anxiety
+            field: mesh
+          - term: mental health
+            field: tiab
+            phrase: true
+          - term: depress*
+            field: tiab
+          - term: anxi*
+            field: tiab
+          - term: suicid*
+            field: tiab
+          - term: self harm
+            field: tiab
+            phrase: true
+          - term: wellbeing
+            field: tiab
+          - term: well-being
+            field: tiab
+          - term: life satisfaction
+            field: tiab
+            phrase: true
+
+
+    exclude:
+      # Perinatal and maternal-health literature falls outside this query's scope.
+      - term: pregnan*
+        field: tiab
+      - term: prenatal
+        field: tiab
+      - term: antenatal
+        field: tiab
+      - term: perinatal
+        field: tiab
+      - term: postnatal
+        field: tiab
+      - term: postpartum
+        field: tiab
+      - term: maternal
+        field: tiab
+      - term: obstetric*
+        field: tiab
+      - term: intrapartum
+        field: tiab
+      - term: childbirth
+        field: tiab
+      - term: neonatal
+        field: tiab
+      - term: newborn
+        field: tiab
+      # Exclude physiological radiofrequency/electromagnetic-field research,
+      # while retaining general mobile-phone and digital-media research.
+      - term: electromagnetic field
+        field: tiab
+        phrase: true
+      - term: electromagnetic fields
+        field: tiab
+        phrase: true
+      - term: electromagnetic radiation
+        field: tiab
+        phrase: true
+      - term: radiofrequency
+        field: tiab
+      - term: radio frequency
+        field: tiab
+        phrase: true
+      - term: RF-EMF
+        field: tiab
+      - term: non-ionizing radiation
+        field: tiab
+        phrase: true
+      - term: nonionizing radiation
+        field: tiab
+        phrase: true
+      - term: mobile phone radiation
+        field: tiab
+        phrase: true
+      - term: wireless radiation
+        field: tiab
+        phrase: true
+
+  - id: school_phone_policy
+    description: Draft search for school phone restrictions and policy evaluations.
+    combine: AND
+    date_from: 2008
+    concepts:
+      - name: population
+        combine: OR
+        terms:
+          - term: Child
+            field: mesh
+          - term: Adolescent
+            field: mesh
+          - term: child*
+            field: tiab
+          - term: adolescen*
+            field: tiab
+          - term: teen*
+            field: tiab
+          - term: youth
+            field: tiab
+          - term: young people
+            field: tiab
+            phrase: true
+          - term: student*
+            field: tiab
+          - term: pupil*
+            field: tiab
+      - name: device
+        combine: OR
+        terms:
+          - term: Cell Phone
+            field: mesh
+          - term: Smartphone
+            field: mesh
+          - term: smartphone*
+            field: tiab
+          - term: mobile phone*
+            field: tiab
+            phrase: true
+          - term: cell phone*
+            field: tiab
+            phrase: true
+          - term: cellphone*
+            field: tiab
+      - name: school_setting
+        combine: OR
+        terms:
+          - term: Schools
+            field: mesh
+          - term: school*
+            field: tiab
+          - term: classroom*
+            field: tiab
+      - name: policy_or_restriction
+        combine: OR
+        terms:
+          - term: ban
+            field: tiab
+          - term: banned
+            field: tiab
+          - term: banning
+            field: tiab
+          - term: restrict*
+            field: tiab
+          - term: polic*
+            field: tiab
+          - term: prohibit*
+            field: tiab
+
+    exclude:
+      # Perinatal and maternal-health literature falls outside this query's scope.
+      - term: pregnan*
+        field: tiab
+      - term: prenatal
+        field: tiab
+      - term: antenatal
+        field: tiab
+      - term: perinatal
+        field: tiab
+      - term: postnatal
+        field: tiab
+      - term: postpartum
+        field: tiab
+      - term: maternal
+        field: tiab
+      - term: obstetric*
+        field: tiab
+      - term: intrapartum
+        field: tiab
+      - term: childbirth
+        field: tiab
+      - term: neonatal
+        field: tiab
+      - term: newborn
+        field: tiab
+      # Exclude physiological radiofrequency/electromagnetic-field research,
+      # while retaining general mobile-phone and digital-media research.
+      - term: electromagnetic field
+        field: tiab
+        phrase: true
+      - term: electromagnetic fields
+        field: tiab
+        phrase: true
+      - term: electromagnetic radiation
+        field: tiab
+        phrase: true
+      - term: radiofrequency
+        field: tiab
+      - term: radio frequency
+        field: tiab
+        phrase: true
+      - term: RF-EMF
+        field: tiab
+      - term: non-ionizing radiation
+        field: tiab
+        phrase: true
+      - term: nonionizing radiation
+        field: tiab
+        phrase: true
+      - term: mobile phone radiation
+        field: tiab
+        phrase: true
+      - term: wireless radiation
+        field: tiab
+        phrase: true

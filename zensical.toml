@@ -1,0 +1,37 @@
+[project]
+site_name = "AI, digital media, child welfare, and the vexed problem of causation"
+site_description = "A working briefing on youth, digital media, evidence, causation, rights, and precaution."
+docs_dir = "docs"
+nav = [
+  { "Home" = "index.md" },
+  { "Paper" = "paper.md"},
+  { "AI" = "ai.md" },
+  { "Briefing" = "briefing.md" },
+  { "Moral panic" = "moral_panic.md" },
+  { "Coding frame" = "coding.md" },
+  { "Search" = [
+    { "Search process" = "search/index.md" },
+    { "Outputs over time and The Anxious Generation" = "search/outputs-over-time.md" },
+    { "Query false positives" = "search/query-false-positives.md" },
+  ] },
+  { "Tags" = "tags/index.md" },
+  { "Inbox" = "inbox/index.md" },
+  { "Reading" = "reading/index.md" },
+]
+
+[project.markdown_extensions]
+admonition = {}
+pymdownx.details = {}
+
+[project.theme]
+custom_dir = "overrides"
+
+[project.plugins.tags]
+listings_layout = "reference-tags"
+listings = true
+tags_hierarchy = true
+
+[project.plugins.glightbox]
+enabled = true
+auto = true
+auto_caption = true

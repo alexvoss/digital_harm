@@ -1,0 +1,21 @@
+{% macro render(listing) %}
+  {{ listing.content }}
+  <ul>
+    {% for mapping in listing.mappings %}
+      <li>
+        <a href="{{ mapping.item.url | url }}">{{ mapping.item.title }}</a>
+        {% if mapping.tags %}
+          <div class="md-tags" aria-label="Tags">
+            {% for tag in mapping.tags %}
+              <span class="md-tag">{{ tag.name }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+    {% for child in listing %}
+      <li style="list-style-type:none">{{ render(child) }}</li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{{ render(listing) }}
